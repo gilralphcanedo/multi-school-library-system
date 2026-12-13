@@ -2,11 +2,15 @@
 
 namespace App\Models;
 
-use Database\Factories\UserFactory;
+use App\Models\Reservation;
+use App\Models\School;
+use App\Models\SchoolMember;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -46,5 +50,27 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
         ];
+    }
+
+    public function schoolMembers(): HasMany
+    {
+        return $this->hasMany(SchoolMember::class);
+    }
+
+    public function schools(): BelongsToMany
+    {
+        return $this->belongsToMany(School::class, 'school_members')
+            ->withPivot('id', 'role')
+            ->withTimestamps();
+    }
+
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(Reservation::class);
+    }
+
+    public function reviewedReservations(): HasMany
+    {
+        return $this->hasMany(Reservation::class, 'reviewed_by');
     }
 }
