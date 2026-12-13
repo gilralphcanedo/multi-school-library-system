@@ -1,8 +1,4 @@
-export type UserRole =
-    | 'Super Admin'
-    | 'School Admin'
-    | 'Librarian'
-    | 'Student';
+export type UserRole = 'Super Admin' | 'School Admin' | 'Librarian' | 'Student';
 
 export type User = {
     id: number;
