@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Models\Book;
 use App\Models\BookCopy;
-use App\Models\School;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

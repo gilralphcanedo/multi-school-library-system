@@ -62,7 +62,7 @@ class DatabaseSeeder extends Seeder
         // School Administrator
         $admin = User::factory()->create([
             'name' => "{$school->name} Administrator",
-            'email' => strtolower($school->code) . '.admin@example.com',
+            'email' => "{$code}.admin@example.com",
         ]);
 
         SchoolMember::factory()
@@ -75,7 +75,7 @@ class DatabaseSeeder extends Seeder
         // Librarian
         $librarian = User::factory()->create([
             'name' => "{$school->name} Librarian",
-            'email' => strtolower($school->code) . '.librarian@example.com',
+            'email' => "{$code}.librarian@example.com",
         ]);
 
         SchoolMember::factory()

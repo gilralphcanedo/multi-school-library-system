@@ -2,9 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\Reservation;
-use App\Models\School;
-use App\Models\SchoolMember;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
