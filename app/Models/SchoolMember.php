@@ -37,6 +37,12 @@ class SchoolMember extends Model
         self::ROLE_STUDENT,
     ];
 
+    public const STAFF_ROLES = [
+        self::ROLE_SUPER_ADMIN,
+        self::ROLE_SCHOOL_ADMIN,
+        self::ROLE_LIBRARIAN,
+    ];
+
     public function school(): BelongsTo
     {
         return $this->belongsTo(School::class);
@@ -70,5 +76,10 @@ class SchoolMember extends Model
     public function isStudent(): bool
     {
         return $this->role === self::ROLE_STUDENT;
+    }
+
+    public function isStaff(): bool
+    {
+        return in_array($this->role, self::STAFF_ROLES, true);
     }
 }

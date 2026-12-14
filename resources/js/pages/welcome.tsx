@@ -1,5 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { dashboard, login } from '@/routes';
+import { login } from '@/routes';
 
 export default function Welcome() {
     const { auth } = usePage().props as {
@@ -8,7 +8,7 @@ export default function Welcome() {
         };
     };
 
-    const accessRoute = auth.user ? dashboard() : login();
+    const accessRoute = auth.user ? '/reservations' : login();
 
     return (
         <>
@@ -52,10 +52,10 @@ export default function Welcome() {
                         <nav className="flex items-center gap-4">
                             {auth.user ? (
                                 <Link
-                                    href={dashboard()}
+                                    href="/reservations"
                                     className="rounded-lg bg-[#F53003] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#FF4433]"
                                 >
-                                    Dashboard
+                                    Reservations
                                 </Link>
                             ) : (
                                 <Link

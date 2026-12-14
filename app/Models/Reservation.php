@@ -2,10 +2,23 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property int $id
+ * @property int $school_id
+ * @property int $user_id
+ * @property int $book_id
+ * @property string $status
+ * @property CarbonInterface|null $requested_at
+ * @property int|null $reviewed_by
+ * @property CarbonInterface|null $reviewed_at
+ * @property int|null $allocated_copy_id
+ * @property CarbonInterface|null $pickup_expires_at
+ */
 class Reservation extends Model
 {
     use HasFactory;
@@ -38,6 +51,12 @@ class Reservation extends Model
         self::STATUS_REJECTED,
         self::STATUS_CANCELLED,
         self::STATUS_EXPIRED,
+    ];
+
+    public const ACTIVE_STATUSES = [
+        self::STATUS_PENDING,
+        self::STATUS_APPROVED,
+        self::STATUS_READY_FOR_PICKUP,
     ];
 
     protected function casts(): array
@@ -108,5 +127,20 @@ class Reservation extends Model
     public function isReadyForPickup(): bool
     {
         return $this->status === self::STATUS_READY_FOR_PICKUP;
+    }
+
+    public function isCancellable(): bool
+    {
+        return in_array($this->status, self::ACTIVE_STATUSES, true);
+    }
+
+    public function isRejectable(): bool
+    {
+        return in_array($this->status, [self::STATUS_PENDING, self::STATUS_APPROVED], true);
+    }
+
+    public function isFulfilled(): bool
+    {
+        return $this->status === self::STATUS_FULFILLED;
     }
 }
